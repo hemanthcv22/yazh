@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Yazh - யாழ்</title>
+<meta name="description" content="Search and play music in your browser.">
+<meta property="og:title" content="Yazh - யாழ்">
+<meta property="og:description" content="Search and play music in your browser.">
+<meta name="theme-color" content="#14111c">
+<link rel="icon" href="assets/img/icon.svg">
+<link rel="manifest" href="manifest.json">
+<link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+<header><b>Yazh · யாழ்</b><button id="theme"></button></header>
+<nav>
+  <a href="#home" data-i="⌂">Home</a><a href="#new" data-i="★">New</a><a href="#artists" data-i="☺">Artists</a><a href="#search" data-i="⌕">Search</a><a href="#library" data-i="♫">Library</a>
+</nav>
+<main>
+  <h1 id="heading"></h1>
+  <form id="search" hidden><input id="q" type="search" placeholder="Songs, artists or albums" aria-label="Search"><button>Search</button></form>
+  <div id="tabs"></div>
+  <p id="status" role="status"></p>
+  <div id="grid"></div>
+  <ul id="list"></ul>
+  <button id="more" hidden>Load more</button>
+</main>
+<dialog id="picker"><h2>Add to playlist</h2><div id="choices"></div>
+  <form id="create"><input id="pname" placeholder="New playlist name" required maxlength="40" aria-label="New playlist name"><button>Create</button></form>
+  <button id="cancel">Close</button></dialog>
+<footer>
+  <button id="close" class="only-full" aria-label="Close Now playing">⌄</button>
+  <img id="art" src="assets/img/icon.svg" alt="">
+  <div id="now"><b id="title">Nothing playing</b><span id="artist">Pick a song to start</span></div>
+  <button id="prev" aria-label="Previous song">⏮</button>
+  <button id="next" aria-label="Next song">⏭</button>
+  <button id="toggle" aria-label="Play or pause">▶</button>
+  <div id="bar">
+    <span id="elapsed">0:00</span><input id="seek" type="range" min="0" max="100" value="0" aria-label="Seek"><span id="total">0:00</span>
+    <button id="shuffle" aria-pressed="false">Shuffle</button><button id="repeat" aria-pressed="false">Repeat</button>
+    <input id="volume" type="range" min="0" max="1" step="0.05" value="1" aria-label="Volume">
+  </div>
+  <div class="only-full extras"><label>Quality <select id="bitrate"><option value="4">320 kbps</option><option value="3" selected>160 kbps</option><option value="2">96 kbps</option><option value="1">48 kbps</option></select></label><button id="offline">Save offline</button><button id="addto">Add to playlist</button></div>
+  <audio id="audio"></audio>
+</footer>
+<script src="assets/js/boot.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>
